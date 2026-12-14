@@ -1,20 +1,13 @@
-<h2>Search Form</h2>
+<h2>Search the catalog</h2>
 <form (ngSubmit)="searchBooks()">
-  <label for="searchInput">Search by Author/Book/Publisher/Publish Date:</label>
-  <input type="text" id="searchInput" [(ngModel)]="searchKeyword" name="searchKeyword" placeholder="Enter keyword...">
+  <label>Author, title, publisher or publication date
+    <input type="search" maxlength="255" [(ngModel)]="searchKeyword" name="searchKeyword" placeholder="Enter a keyword">
+  </label>
   <button type="submit">Search</button>
 </form>
-
-<div *ngIf="searchResults.length > 0">
-  <h3>Search Results:</h3>
-  <div *ngFor="let book of searchResults">
-    <p><strong>Book Name:</strong> {{ book.BookName }}</p>
-    <p><strong>Author:</strong> {{ book.AuthorName }}</p>
-    <p><strong>Publisher:</strong> {{ book.PublisherName }}</p>
-    <p><strong>Publish Date:</strong> {{ book.PublishDate }}</p>
-    <p><strong>Subject Category:</strong> {{ book.SubjectCategory }}</p>
-    <p><strong>Subject Subcategory:</strong> {{ book.SubjectSubCategory }}</p>
-    <p><strong>Binding:</strong> {{ book.Binding }}</p>
-    <hr>
-  </div>
-</div>
+<p role="status" *ngIf="message">{{ message }}</p>
+<article *ngFor="let book of searchResults">
+  <h3>{{ book.BookName }}</h3>
+  <p>{{ book.AuthorName }} · {{ book.PublisherName }} · {{ book.PublishDate }}</p>
+  <p>{{ book.SubjectCategory }} / {{ book.SubjectSubCategory }} · {{ book.Binding }}</p>
+</article>

@@ -1,1 +1,18 @@
-/* You can add global styles to this file, and also import other style files */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #142448; background: #f1f6fc; }
+header { background: linear-gradient(115deg,#091c42,#174995 58%,#5738a8); padding: 42px 0 75px; color:white; }
+header div, main { width: min(850px,92vw); margin: auto; }
+header span { color:#95efff; letter-spacing:.14em; font-weight:700; font-size:.78rem; }
+h1 { font-size:clamp(1.6rem,5vw,2.6rem); margin: 6px 0 22px; letter-spacing: -.04em; }
+nav { display:flex; gap:22px; }
+nav a { color:white; text-decoration:none; padding: 6px 0; }
+.active { border-bottom: 3px solid #72efff; }
+main { margin-top:-46px; padding:clamp(20px,4vw,40px); background:white; box-shadow:0 10px 34px #172f6612; border-radius:18px; }
+h2 { margin:0 0 20px; }
+label { display:block; font-size:.94rem; font-weight:600; }
+input,select { width:100%; background:#fbfdff; border:1px solid #bacce5; border-radius:8px; padding:11px; font:inherit; font-weight:400; margin:6px 0 18px; color:#142448; }
+button { font:inherit; font-weight:600; padding:11px 23px; border:0; border-radius:8px; background:#224ec4; color:white; cursor:pointer; margin-right:12px; }
+button:disabled { opacity:.55; cursor:default; }
+.clear-btn { background:#e7efff; color:#1644a2; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(288px,100%),1fr)); gap:0 22px; }
+article { border-top:1px solid #bacce5; margin-top:24px; overflow-wrap:anywhere; }

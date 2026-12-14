@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 268" role="img" aria-labelledby="title">
+<title id="title">Book Management · Catalog entry   /   Keyword search   /   Stored procedures</title>
+<defs>
+  <linearGradient id="base" x2="1" y2=".4"><stop stop-color="#06142f"/><stop offset=".62" stop-color="#0e2860"/><stop offset="1" stop-color="#402077"/></linearGradient>
+  <linearGradient id="light"><stop stop-color="#41daff" stop-opacity="0"/><stop offset=".46" stop-color="#5ff7ff"/><stop offset="1" stop-color="#c48cff"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#83b8ff" opacity=".22"/></pattern>
+  <clipPath id="frame"><rect width="1200" height="268" rx="24"/></clipPath>
+  <style>
+    @keyframes float { 50% { transform: translateY(-13px) } }
+    @media (prefers-reduced-motion: no-preference) { #wave { animation: float 8s ease-in-out infinite } }
+  </style>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="1200" height="268" fill="url(#base)"/>
+  <rect x="640" width="560" height="268" fill="url(#grid)"/>
+  <g id="wave" fill="none" stroke="url(#light)" stroke-width="1.6"><path d="M640 168 C810 160 824 -100 985 130 S1150 210 1260 30" opacity="0.25"/>
+<path d="M640 175 C810 167 824 -88 985 133 S1150 201 1260 38" opacity="0.33"/>
+<path d="M640 182 C810 174 824 -76 985 136 S1150 192 1260 46" opacity="0.42"/>
+<path d="M640 189 C810 181 824 -64 985 139 S1150 183 1260 54" opacity="0.50"/>
+<path d="M640 196 C810 188 824 -52 985 142 S1150 174 1260 62" opacity="0.58"/>
+<path d="M640 203 C810 195 824 -40 985 145 S1150 165 1260 70" opacity="0.65"/>
+<path d="M640 210 C810 202 824 -28 985 148 S1150 156 1260 78" opacity="0.71"/>
+<path d="M640 217 C810 209 824 -16 985 151 S1150 147 1260 86" opacity="0.77"/>
+<path d="M640 224 C810 216 824 -4 985 154 S1150 138 1260 94" opacity="0.83"/>
+<path d="M640 231 C810 223 824 8 985 157 S1150 129 1260 102" opacity="0.87"/>
+<path d="M640 238 C810 230 824 20 985 160 S1150 120 1260 110" opacity="0.90"/>
+<path d="M640 245 C810 237 824 32 985 163 S1150 111 1260 118" opacity="0.93"/>
+<path d="M640 252 C810 244 824 44 985 166 S1150 102 1260 126" opacity="0.94"/>
+<path d="M640 259 C810 251 824 56 985 169 S1150 93 1260 134" opacity="0.95"/>
+<path d="M640 266 C810 258 824 68 985 172 S1150 84 1260 142" opacity="0.94"/>
+<path d="M640 273 C810 265 824 80 985 175 S1150 75 1260 150" opacity="0.93"/>
+<path d="M640 280 C810 272 824 92 985 178 S1150 66 1260 158" opacity="0.90"/>
+<path d="M640 287 C810 279 824 104 985 181 S1150 57 1260 166" opacity="0.87"/>
+<path d="M640 294 C810 286 824 116 985 184 S1150 48 1260 174" opacity="0.83"/>
+<path d="M640 301 C810 293 824 128 985 187 S1150 39 1260 182" opacity="0.77"/>
+<path d="M640 308 C810 300 824 140 985 190 S1150 30 1260 190" opacity="0.71"/>
+<path d="M640 315 C810 307 824 152 985 193 S1150 21 1260 198" opacity="0.65"/>
+<path d="M640 322 C810 314 824 164 985 196 S1150 12 1260 206" opacity="0.58"/>
+<path d="M640 329 C810 321 824 176 985 199 S1150 3 1260 214" opacity="0.50"/>
+<path d="M640 336 C810 328 824 188 985 202 S1150 -6 1260 222" opacity="0.42"/>
+<path d="M640 343 C810 335 824 200 985 205 S1150 -15 1260 230" opacity="0.33"/>
+<path d="M640 350 C810 342 824 212 985 208 S1150 -24 1260 238" opacity="0.25"/>
+</g>
+  <rect x="56" y="54" width="38" height="4" rx="2" fill="#54e8ff"/>
+  <text x="108" y="63" font-family="monospace" font-size="18" font-weight="bold" letter-spacing="2.6" fill="#8aefff">02   /   FULL STACK</text>
+  <g font-family="Verdana,Arial,sans-serif">
+    <text x="53" y="148" font-size="58" letter-spacing="-1.6" font-weight="bold" fill="white">Book Management</text>
+    <text x="56" y="205" font-size="24" fill="#c5dcff">Catalog entry   /   Keyword search   /   Stored procedures</text>
+  </g>
+</g></svg>

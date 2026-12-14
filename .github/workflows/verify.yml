@@ -1,0 +1,49 @@
+name: Catalog checks
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  angular:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18.20'
+      - run: npm ci && npm run build
+        working-directory: frontend
+  api:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+          MYSQL_DATABASE: library
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 127.0.0.1:3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm test
+        working-directory: backend
+      - name: Save and query a catalog entry
+        env:
+          DB_USER: root
+          DB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          MYSQL_PWD="$DB_PASSWORD" mysql -h 127.0.0.1 -u root library < database/schema.sql
+          node backend/server.js &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          api=http://127.0.0.1:3100/api/bookmaster
+          curl --retry 5 --retry-connrefused -fsS "$api/search?search_keyword=test"
+          curl -fsS -H 'Content-Type: application/json' -d '{"author_name":"A","book_name":"Sea & Sky","publisher_name":"Blue Press","publish_date":"2024-02-29","subject_category":"Art","subject_subcategory":"Painting","binding_type":"Paperback"}' "$api/save"
+          curl -fsSG --data-urlencode "search_keyword=Sea & Sky" "$api/search" |
+            jq -e '.books | length == 1 and .[0].PublishDate == "2024-02-29"'

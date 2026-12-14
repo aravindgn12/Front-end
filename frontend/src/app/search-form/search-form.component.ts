@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { BookService } from '../book.service';
+import { BookService, Book } from '../book.service';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -9,19 +9,25 @@ import { Subscription } from 'rxjs';
 })
 export class SearchFormComponent {
   searchKeyword = '';
-  searchResults: any[] = [];
+  message = '';
+  searchResults: Book[] = [];
   searchSubscription: Subscription | undefined;
 
   constructor(private bookService: BookService) { }
 
   searchBooks(): void {
+    this.searchSubscription?.unsubscribe();
+    this.searchResults = [];
+    this.message = 'Enter a keyword.';
     if (this.searchKeyword.trim() !== '') {
+      this.message = 'Searching…';
       this.searchSubscription = this.bookService.searchBooks(this.searchKeyword.trim()).subscribe({
         next: (data) => {
           this.searchResults = data.books;
+          this.message = data.books.length ? '' : 'No matching books.';
         },
         error: (error) => {
-          console.error('Error:', error);
+          this.message = 'Search unavailable. Check the API connection.';
         }
       });
     }

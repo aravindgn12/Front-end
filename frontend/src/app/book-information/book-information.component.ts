@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { BookService } from '../book.service';
-import { HttpClient } from '@angular/common/http';
+
 
 @Component({
   selector: 'app-book-information',
@@ -16,7 +16,9 @@ export class BookInformationComponent {
   subjectSubCategory: string = '';
   bindingType: string = '';
 
-constructor(private http: HttpClient) {}
+  message = '';
+  saving = false;
+  constructor(private service: BookService) {}
 clearFields(): void {
   this.authorName = '';
   this.bookName = '';
@@ -24,10 +26,12 @@ clearFields(): void {
   this.publishDate = '';
   this.subjectCategory = '';
   this.subjectSubCategory = '';
-  this.bindingType = ''; 
+  this.bindingType = '';
 }
 
   saveBook() {
+    if (this.saving) return;
+    this.saving = true;
     const bookData = {
       "author_name": this.authorName,
       "book_name": this.bookName,
@@ -37,18 +41,16 @@ clearFields(): void {
       "subject_subcategory": this.subjectSubCategory,
       "binding_type": this.bindingType
     };
-    console.log("Book Data",bookData);
-
-    this.http.post("http://localhost:8085/api/bookmaster/save",bookData).subscribe((bookData: any)=>
-    {
-        console.log(bookData);
-
-        alert("Employee Registered Successfully")
-       
-
+    this.service.saveBookInformation(bookData).subscribe({
+      next: () => {
+        this.clearFields();
+        this.message = 'Book saved.';
+        this.saving = false;
+      },
+      error: () => {
+        this.message = 'Could not save. Check the fields and API connection.';
+        this.saving = false;
+      }
     });
-  
   }
-  
-  
 }
