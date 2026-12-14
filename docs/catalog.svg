@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 148" role="img" aria-label="Book Catalog Manager">
+<defs>
+  <linearGradient id="bar"><stop stop-color="#081934"/><stop offset="1" stop-color="#172859"/></linearGradient>
+</defs>
+<rect width="1200" height="148" fill="url(#bar)" rx="19"/>
+<rect x="44" y="29" width="90" height="90" rx="20" stroke="#86bfff" fill="#86bfff" fill-opacity=".09" stroke-opacity=".5"/>
+<path d="M62 52q14-5 27 4q13-9 27-4v44q-14-5-27 4q-13-9-27-4z M89 56v44" fill="none" stroke="#86bfff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<g font-family="Verdana,Arial,sans-serif">
+  <text x="169" y="68" font-size="38" font-weight="bold" fill="#f5faff">Book Catalog Manager</text>
+  <text x="170" y="109" font-size="24" fill="#86bfff">Angular   /   Express   /   MySQL</text>
+  <text x="994" y="84" font-size="26" font-weight="bold" letter-spacing="3" fill="#86bfff">02</text>
+</g>
+<path d="M1093 94l40-40h-33m33 0v33" fill="none" stroke="#86bfff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

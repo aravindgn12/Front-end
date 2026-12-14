@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 148" role="img" aria-label="Applied ML Projects">
+<defs>
+  <linearGradient id="bar"><stop stop-color="#081934"/><stop offset="1" stop-color="#172859"/></linearGradient>
+</defs>
+<rect width="1200" height="148" fill="url(#bar)" rx="19"/>
+<rect x="44" y="29" width="90" height="90" rx="20" stroke="#c9a6ff" fill="#c9a6ff" fill-opacity=".09" stroke-opacity=".5"/>
+<path d="M64 86l17-31 15 35 18-27 M59 97h61 M64 82a4 4 0 1 0 .1 0 M81 51a4 4 0 1 0 .1 0 M96 86a4 4 0 1 0 .1 0 M114 59a4 4 0 1 0 .1 0" fill="none" stroke="#c9a6ff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<g font-family="Verdana,Arial,sans-serif">
+  <text x="169" y="68" font-size="38" font-weight="bold" fill="#f5faff">Applied ML Projects</text>
+  <text x="170" y="109" font-size="24" fill="#c9a6ff">Python   /   TensorFlow   /   PyTorch</text>
+  <text x="994" y="84" font-size="26" font-weight="bold" letter-spacing="3" fill="#c9a6ff">03</text>
+</g>
+<path d="M1093 94l40-40h-33m33 0v33" fill="none" stroke="#c9a6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

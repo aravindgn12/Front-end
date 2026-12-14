@@ -1,0 +1,21 @@
+name: Profile assets
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check linked artwork
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, xml.etree.ElementTree as ET
+          readme = pathlib.Path("README.md").read_text()
+          assets = re.findall(r'\]\((docs/[^)]+\.svg)\)', readme)
+          assert len(assets) == 4
+          for asset in assets:
+              root = ET.parse(asset).getroot()
+              assert root.tag == "{http://www.w3.org/2000/svg}svg"
+              assert "viewBox" in root.attrib
+          PY
